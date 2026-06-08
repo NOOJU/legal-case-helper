@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>legal-case-helper 세팅 및 사용 가이드</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --paper: #ffffff;
+      --ink: #172033;
+      --muted: #657087;
+      --line: #d9dee8;
+      --soft: #edf2f8;
+      --brand: #175c62;
+      --brand-strong: #0f464b;
+      --accent: #9a5b1f;
+      --ok: #27683a;
+      --warn: #9a4f16;
+      --danger: #9b2f35;
+      --shadow: 0 12px 30px rgba(31, 42, 68, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: var(--brand-strong);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .page {
+      min-height: 100vh;
+    }
+
+    .hero {
+      background:
+        linear-gradient(rgba(15, 70, 75, 0.86), rgba(23, 92, 98, 0.76)),
+        repeating-linear-gradient(135deg, #f4efe4 0 14px, #e3edf2 14px 28px);
+      color: #fff;
+      padding: 44px 24px 36px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+      gap: 28px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #d8f1ee;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.05rem, 5vw, 4.25rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: #edf7f6;
+      font-size: 1.05rem;
+    }
+
+    .hero-note {
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.12);
+      padding: 16px;
+      border-radius: 8px;
+      color: #f6fbfa;
+    }
+
+    .hero-note strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .quick-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 8px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.09);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    main {
+      padding: 32px 0 56px;
+    }
+
+    section {
+      margin-top: 34px;
+    }
+
+    section:first-child {
+      margin-top: 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.55rem;
+      line-height: 1.25;
+    }
+
+    .section-head p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .step,
+    .info-card,
+    .check-card,
+    .output-card,
+    .command-card,
+    .result-card,
+    .notice {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .step {
+      padding: 16px;
+      min-height: 168px;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .step h3,
+    .info-card h3,
+    .command-card h3,
+    .result-card h3,
+    .notice h3 {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      line-height: 1.3;
+    }
+
+    .step p,
+    .info-card p,
+    .command-card p,
+    .result-card p,
+    .notice p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .info-card,
+    .command-card,
+    .notice {
+      padding: 18px;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .check-card {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      min-height: 56px;
+      color: #263047;
+      font-weight: 700;
+    }
+
+    .mark {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--brand);
+      border-radius: 4px;
+      background:
+        linear-gradient(135deg, transparent 0 46%, var(--brand) 46% 56%, transparent 56%),
+        linear-gradient(45deg, transparent 0 48%, var(--brand) 48% 58%, transparent 58%);
+      flex: 0 0 auto;
+    }
+
+    .command-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .code-row {
+      position: relative;
+      margin-top: 12px;
+    }
+
+    pre {
+      margin: 0;
+      padding: 14px 92px 14px 14px;
+      overflow-x: auto;
+      border-radius: 8px;
+      border: 1px solid #273244;
+      background: #111827;
+      color: #f8fafc;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: keep-all;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      background: #e8f3f2;
+      color: var(--brand-strong);
+      font-weight: 800;
+      cursor: pointer;
+      min-width: 64px;
+    }
+
+    .copy-btn:focus-visible,
+    .quick-nav a:focus-visible {
+      outline: 3px solid #f0b35b;
+      outline-offset: 2px;
+    }
+
+    .prompt pre {
+      min-height: 248px;
+    }
+
+    .output-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .output-card {
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .file-badge {
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: var(--soft);
+      color: var(--brand-strong);
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .output-card h3 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+      line-height: 1.28;
+    }
+
+    .output-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .result-card {
+      padding: 14px;
+      border-left: 4px solid var(--ok);
+    }
+
+    .notice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .notice.warning {
+      border-left: 4px solid var(--warn);
+    }
+
+    .notice.danger {
+      border-left: 4px solid var(--danger);
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .two-col,
+      .notice-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps,
+      .command-grid,
+      .result-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .check-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .hero {
+        padding: 34px 0 28px;
+      }
+
+      .wrap {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 8px;
+      }
+
+      .steps,
+      .command-grid,
+      .check-grid,
+      .output-grid,
+      .result-grid {
+        grid-template-columns: 1fr;
+      }
+
+      pre {
+        padding-right: 14px;
+        padding-top: 48px;
+      }
+
+      .copy-btn {
+        left: 10px;
+        right: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .hero,
+      .quick-nav a,
+      .copy-btn {
+        color: #000;
+        background: #fff;
+      }
+
+      .step,
+      .info-card,
+      .check-card,
+      .output-card,
+      .command-card,
+      .result-card,
+      .notice {
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Windows Codex App 사용자용</p>
+          <h1>legal-case-helper 세팅 및 사용 가이드</h1>
+          <p class="lead">
+            부동산/금전 분쟁 자료를 변호사 상담 전에 정리하기 위한 폴더 템플릿입니다.
+            원본 자료는 <code>case/input</code>에 넣고, Codex가 만든 정리 문서는 <code>case/output</code>에서 확인합니다.
+          </p>
+          <nav class="quick-nav" aria-label="페이지 바로가기">
+            <a href="#setup">세팅 순서</a>
+            <a href="#materials">준비 자료</a>
+            <a href="#commands">실행 방법</a>
+            <a href="#prompt">입력 문장</a>
+            <a href="#outputs">결과물</a>
+            <a href="#safety">주의사항</a>
+          </nav>
+        </div>
+        <aside class="hero-note" aria-label="중요 안내">
+          <strong>중요</strong>
+          이 페이지의 버튼은 안전을 위해 명령어와 문장만 복사합니다. 브라우저에서 <code>bootstrap.bat</code> 또는 <code>bootstrap.ps1</code>을 직접 실행하지 않습니다.
+        </aside>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section id="setup" aria-labelledby="setup-title">
+        <div class="section-head">
+          <h2 id="setup-title">3분 세팅 순서</h2>
+          <p>Windows 비개발자 사용자를 기준으로 한 기본 흐름입니다.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">1</span>
+            <h3>압축 해제</h3>
+            <p><code>legal-case-helper</code> 폴더를 원하는 위치에 풉니다.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">2</span>
+            <h3>초기화</h3>
+            <p><code>bootstrap.bat</code>을 더블클릭해 필요한 폴더와 템플릿을 준비합니다.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">3</span>
+            <h3>자료 넣기</h3>
+            <p>계약서, 계좌내역, 대화 캡처 등을 <code>case/input</code>에 넣습니다.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">4</span>
+            <h3>Codex 열기</h3>
+            <p>Codex App에서 <code>legal-case-helper</code> 폴더를 프로젝트로 엽니다.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">5</span>
+            <h3>결과 확인</h3>
+            <p>아래 입력 문장을 보낸 뒤 <code>case/output</code>의 Markdown 결과물을 확인합니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="materials" aria-labelledby="materials-title">
+        <div class="section-head">
+          <h2 id="materials-title">준비할 자료</h2>
+          <p>있는 자료만 넣으면 됩니다. 원본 파일은 직접 수정하지 않는 것을 권장합니다.</p>
+        </div>
+        <div class="check-grid">
+          <div class="check-card"><span class="mark" aria-hidden="true"></span>계약서</div>
+          <div class="check-card"><span class="mark" aria-hidden="true"></span>계좌이체 내역</div>
+          <div class="check-card"><span class="mark" aria-hidden="true"></span>입금/출금 내역</div>
+          <div class="check-card"><span class="mark" aria-hidden="true"></span>카카오톡 캡처</div>
+          <div class="check-card"><span class="mark" aria-hidden="true"></span>문자</div>
+          <div class="check-card"><span class="mark" aria-hidden="true"></span>이메일</div>
+          <div class="check-card"><span class="mark" aria-hidden="true"></span>내용증명</div>
+          <div class="check-card"><span class="mark" aria-hidden="true"></span>등기부등본</div>
+          <div class="check-card"><span class="mark" aria-hidden="true"></span>영수증</div>
+          <div class="check-card"><span class="mark" aria-hidden="true"></span>통화 메모</div>
+          <div class="check-card"><span class="mark" aria-hidden="true"></span>개인 메모</div>
+        </div>
+      </section>
+
+      <section id="commands" aria-labelledby="commands-title">
+        <div class="section-head">
+          <h2 id="commands-title">실행 방법</h2>
+          <p>가장 쉬운 방법은 <code>bootstrap.bat</code> 더블클릭입니다. 문제가 있으면 아래 명령어를 복사해 사용하세요.</p>
+        </div>
+        <div class="command-grid">
+          <article class="command-card">
+            <h3>Windows 기본</h3>
+            <p>파일 탐색기에서 직접 실행합니다.</p>
+            <div class="code-row">
+              <pre><code>bootstrap.bat 더블클릭</code></pre>
+              <button class="copy-btn" type="button" data-copy="bootstrap.bat 더블클릭">복사</button>
+            </div>
+          </article>
+          <article class="command-card">
+            <h3>PowerShell 직접 실행</h3>
+            <p>프로젝트 폴더에서 실행합니다.</p>
+            <div class="code-row">
+              <pre><code>.\bootstrap.ps1</code></pre>
+              <button class="copy-btn" type="button" data-copy=".\bootstrap.ps1">복사</button>
+            </div>
+          </article>
+          <article class="command-card">
+            <h3>실행 정책 우회</h3>
+            <p>PowerShell 실행 정책 오류가 있을 때 사용합니다.</p>
+            <div class="code-row">
+              <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File .\bootstrap.ps1</code></pre>
+              <button class="copy-btn" type="button" data-copy="powershell -NoProfile -ExecutionPolicy Bypass -File .\bootstrap.ps1">복사</button>
+            </div>
+          </article>
+        </div>
+        <div class="two-col" style="margin-top: 14px;">
+          <article class="info-card">
+            <h3>macOS/Linux 테스트</h3>
+            <p>개발자나 테스트 사용자는 Bash로 같은 초기화를 확인할 수 있습니다.</p>
+            <div class="code-row">
+              <pre><code>bash run.sh</code></pre>
+              <button class="copy-btn" type="button" data-copy="bash run.sh">복사</button>
+            </div>
+          </article>
+          <article class="info-card">
+            <h3>덮어쓰기 방지</h3>
+            <p>부트스트랩 스크립트는 이미 있는 파일을 덮어쓰지 않도록 작성되어 있습니다. 작성된 결과물을 보존한 채 다시 실행할 수 있습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="prompt" class="prompt" aria-labelledby="prompt-title">
+        <div class="section-head">
+          <h2 id="prompt-title">Codex 입력 문장</h2>
+          <p>Codex App에서 프로젝트 폴더를 연 뒤 아래 문장을 그대로 입력해도 됩니다.</p>
+        </div>
+        <div class="code-row">
+          <pre><code>case/input 폴더에 넣은 자료를 보고 부동산/금전 분쟁 변호사 상담 준비용으로 정리해줘.
+
+먼저 자료를 분류하고,
+사건 요약, 날짜별 타임라인, 금전 흐름표, 증거 목록, 변호사에게 물어볼 질문을 case/output 폴더에 작성해줘.
+
+법률적 결론은 단정하지 말고,
+확인된 사실 / 추정 / 추가 확인 필요를 구분해줘.
+
+모든 내용에는 가능한 한 근거 파일명을 함께 적어줘.</code></pre>
+          <button class="copy-btn" type="button" data-copy="case/input 폴더에 넣은 자료를 보고 부동산/금전 분쟁 변호사 상담 준비용으로 정리해줘.&#10;&#10;먼저 자료를 분류하고,&#10;사건 요약, 날짜별 타임라인, 금전 흐름표, 증거 목록, 변호사에게 물어볼 질문을 case/output 폴더에 작성해줘.&#10;&#10;법률적 결론은 단정하지 말고,&#10;확인된 사실 / 추정 / 추가 확인 필요를 구분해줘.&#10;&#10;모든 내용에는 가능한 한 근거 파일명을 함께 적어줘.">복사</button>
+        </div>
+      </section>
+
+      <section id="outputs" aria-labelledby="outputs-title">
+        <div class="section-head">
+          <h2 id="outputs-title">생성되는 결과물</h2>
+          <p>모든 결과물은 <code>case/output</code> 폴더의 Markdown 파일로 정리됩니다.</p>
+        </div>
+        <div class="output-grid">
+          <article class="output-card">
+            <span class="file-badge">01</span>
+            <div>
+              <h3>01_자료분류.md</h3>
+              <p>입력 자료를 계약서, 계좌내역, 대화, 내용증명 등으로 분류합니다.</p>
+            </div>
+          </article>
+          <article class="output-card">
+            <span class="file-badge">02</span>
+            <div>
+              <h3>02_사건요약.md</h3>
+              <p>사건 배경, 당사자, 핵심 쟁점, 확인된 사실을 정리합니다.</p>
+            </div>
+          </article>
+          <article class="output-card">
+            <span class="file-badge">03</span>
+            <div>
+              <h3>03_타임라인.md</h3>
+              <p>날짜별 사건 흐름과 근거자료를 표로 정리합니다.</p>
+            </div>
+          </article>
+          <article class="output-card">
+            <span class="file-badge">04</span>
+            <div>
+              <h3>04_금전흐름.md</h3>
+              <p>지급자, 수령자, 금액, 명목, 확인상태를 정리합니다.</p>
+            </div>
+          </article>
+          <article class="output-card">
+            <span class="file-badge">05</span>
+            <div>
+              <h3>05_증거목록.md</h3>
+              <p>쟁점별 관련 증거와 부족한 점, 변호사 확인 질문을 정리합니다.</p>
+            </div>
+          </article>
+          <article class="output-card">
+            <span class="file-badge">06</span>
+            <div>
+              <h3>06_변호사질문.md</h3>
+              <p>상담 때 확인할 사실관계, 금전, 증거, 절차 질문을 분류합니다.</p>
+            </div>
+          </article>
+          <article class="output-card">
+            <span class="file-badge">07</span>
+            <div>
+              <h3>07_참고판례.md</h3>
+              <p>키워드 기반 참고 후보를 정리합니다. 실제 적용 가능성은 변호사 확인이 필요합니다.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="tested" aria-labelledby="tested-title">
+        <div class="section-head">
+          <h2 id="tested-title">E2E 검증 결과</h2>
+          <p>테스트 클론에서 실제 사용자 흐름을 기준으로 확인했습니다.</p>
+        </div>
+        <div class="result-grid">
+          <article class="result-card">
+            <h3>클론 기반 테스트</h3>
+            <p>로컬 저장소를 하위 디렉토리에 <code>git clone</code>해 깨끗한 환경을 만들었습니다.</p>
+          </article>
+          <article class="result-card">
+            <h3>부트스트랩 검증</h3>
+            <p>PowerShell 직접 실행, ExecutionPolicy Bypass, Git Bash <code>run.sh</code> 실행을 확인했습니다.</p>
+          </article>
+          <article class="result-card">
+            <h3>자연어 요청 검증</h3>
+            <p>샘플 사건 자료를 넣고 7개 결과물이 작성되는 흐름을 확인했습니다.</p>
+          </article>
+          <article class="result-card">
+            <h3>덮어쓰기 방지</h3>
+            <p>결과물 작성 후 부트스트랩을 다시 실행해도 기존 결과물이 유지됨을 확인했습니다.</p>
+          </article>
+          <article class="result-card">
+            <h3>안전 원칙</h3>
+            <p>법률 결론이나 승소 가능성을 단정하지 않는 방식으로 결과물을 작성했습니다.</p>
+          </article>
+          <article class="result-card">
+            <h3>테스트 커밋</h3>
+            <p><code>feb64c4 Implement legal case helper MVP</code> 기준으로 검증했습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="safety" aria-labelledby="safety-title">
+        <div class="section-head">
+          <h2 id="safety-title">주의사항</h2>
+          <p>이 프로젝트의 핵심 안전 원칙입니다.</p>
+        </div>
+        <div class="notice-grid">
+          <article class="notice danger">
+            <h3>법률 자문이 아닙니다</h3>
+            <p>Codex는 변호사가 아니며 법률 판단, 승소 가능성, 소송 전략, 법률 결론을 단정하면 안 됩니다.</p>
+          </article>
+          <article class="notice warning">
+            <h3>원본 자료를 보존하세요</h3>
+            <p><code>case/input</code>의 원본 파일은 직접 수정하지 말고, 모든 결과물은 <code>case/output</code>에 작성합니다.</p>
+          </article>
+          <article class="notice warning">
+            <h3>근거를 함께 남기세요</h3>
+            <p>사실관계는 가능한 한 파일명과 연결하고, 확인된 사실 / 추정 / 추가 확인 필요를 구분합니다.</p>
+          </article>
+          <article class="notice danger">
+            <h3>민감자료 업로드 주의</h3>
+            <p>개인정보와 민감자료가 포함될 수 있으므로 외부 서비스 업로드에 주의하세요.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <p>
+          이 파일은 정적 HTML 가이드입니다. 실행 파일을 직접 호출하지 않으며,
+          세팅은 <code>bootstrap.bat</code>, <code>bootstrap.ps1</code>, <code>run.sh</code>가 담당합니다.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll("[data-copy]");
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        const original = button.textContent;
+        try {
+          await copyText(button.dataset.copy);
+          button.textContent = "완료";
+        } catch (error) {
+          button.textContent = "실패";
+        }
+        window.setTimeout(() => {
+          button.textContent = original;
+        }, 1400);
+      });
+    });
+  </script>
+</body>
+</html>
